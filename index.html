@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Mandelbrot – Perturbation Algorithm</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { background: #000; overflow: hidden; }
+    canvas { display: block; width: 100vw; height: 100vh; }
+
+    #hud {
+      position: fixed;
+      top: 12px; left: 12px;
+      color: #ccc;
+      font: 12px/1.6 monospace;
+      text-shadow: 0 0 4px #000;
+      pointer-events: none;
+    }
+    #hud span { color: #7cf; }
+
+    /* Stats row always visible */
+    #hud-stats { margin-bottom: 4px; }
+
+    /* Collapsible coordinates panel */
+    #coords-panel {
+      pointer-events: all;
+      background: rgba(0,0,0,0.55);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 4px;
+      padding: 0;
+      min-width: 280px;
+    }
+    #coords-panel summary {
+      padding: 3px 8px;
+      cursor: pointer;
+      list-style: none;
+      user-select: none;
+      color: #aaa;
+    }
+    #coords-panel summary::-webkit-details-marker { display: none; }
+    #coords-panel summary::after { content: ' ▶'; font-size: 0.8em; opacity: 0.6; }
+    #coords-panel[open] summary::after { content: ' ▼'; }
+    #coords-panel summary:hover { color: #fff; }
+
+    .coords-body { padding: 4px 8px 6px; }
+
+    .coord-row {
+      display: grid;
+      grid-template-columns: 40px 1fr;
+      gap: 4px;
+      line-height: 1.7;
+    }
+    .coord-row label { color: #888; }
+    .coord-row span  { color: #7cf; word-break: break-all; }
+
+    .btn-row {
+      display: flex;
+      gap: 6px;
+      margin-top: 6px;
+    }
+    .btn-row button {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.2);
+      color: #ccc;
+      font: 11px/1.4 monospace;
+      padding: 3px 10px;
+      border-radius: 3px;
+      cursor: pointer;
+    }
+    .btn-row button:hover { background: rgba(255,255,255,0.18); color: #fff; }
+    .btn-row button:active { background: rgba(255,255,255,0.28); }
+    #btn-paste-status {
+      font-size: 10px;
+      color: #7cf;
+      align-self: center;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    #btn-paste-status.visible { opacity: 1; }
+
+    /* Keyboard hint at bottom */
+    #hud-hints {
+      position: fixed;
+      bottom: 10px; left: 12px;
+      color: #555;
+      font: 11px/1.6 monospace;
+      pointer-events: none;
+      text-shadow: 0 0 4px #000;
+    }
+
+    #selection {
+      position: fixed;
+      display: none;
+      border: 1.5px solid rgba(255,255,255,0.85);
+      background: rgba(255,255,255,0.07);
+      box-shadow: 0 0 0 1px rgba(0,0,0,0.4);
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="canvas"></canvas>
+  <div id="selection"></div>
+
+  <div id="hud">
+    <div id="hud-stats">
+      zoom:&nbsp;<span id="zoom-val">1</span>
+      &nbsp;&nbsp;
+      iter:&nbsp;<span id="iter-val">0</span>
+    </div>
+
+    <details id="coords-panel">
+      <summary>coordinates</summary>
+      <div class="coords-body">
+        <div class="coord-row"><label>r</label><span id="r-val">—</span></div>
+        <div class="coord-row"><label>i</label><span id="i-val">—</span></div>
+        <div class="coord-row"><label>scale</label><span id="scale-val">—</span></div>
+        <div class="btn-row">
+          <button id="btn-copy">copy</button>
+          <button id="btn-paste">paste</button>
+          <span id="btn-paste-status"></span>
+        </div>
+      </div>
+    </details>
+  </div>
+
+  <div id="hud-hints">
+    drag = select region &nbsp;|&nbsp; click = centre &nbsp;|&nbsp;
+    scroll = zoom speed &nbsp;|&nbsp; space = pause/resume
+  </div>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
